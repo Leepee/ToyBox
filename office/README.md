@@ -56,3 +56,7 @@ TOYBOX_OFFICE_URL=https://your.server/toybox/office/ node scripts/office-manifes
 ## Development
 
 The pages are `demo/office/content.html` (the box on the slide) and `demo/office/editor.html` (the editor window), built by Vite with the demo. Sources are in `office/src/`. Open `content.html` in an ordinary browser to try it without PowerPoint: the toy is then kept in the browser instead of a presentation. `npm run build` regenerates `manifest.xml`.
+
+## Licence and credit
+
+ToyBox was created by **Lee Davison and Southampton Solent University**. It's free software under the **GNU GPL v3 or later**, with an attribution term: copies and modified versions must keep the credit "ToyBox, created by Lee Davison and Southampton Solent University" (see [`NOTICE.md`](../NOTICE.md) and [`LICENSE`](../LICENSE)). The AI toy guide and the example toys are also available under **CC BY 4.0**. Toys you make with ToyBox are yours.

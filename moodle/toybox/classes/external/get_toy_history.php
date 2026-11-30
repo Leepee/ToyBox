@@ -28,7 +28,7 @@ use mod_toybox\local\toys;
  * Earlier versions of a toy's code: the list, or one version's code.
  *
  * @package    mod_toybox
- * @copyright  2026 ToyBox contributors
+ * @copyright  2026 Lee Davison and Southampton Solent University
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class get_toy_history extends external_api {

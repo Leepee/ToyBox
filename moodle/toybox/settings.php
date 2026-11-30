@@ -18,13 +18,16 @@
  * Site settings for ToyBox.
  *
  * @package    mod_toybox
- * @copyright  2026 ToyBox contributors
+ * @copyright  2026 Lee Davison and Southampton Solent University
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
 
 if ($ADMIN->fulltree) {
+    // The credit required by the licence (GPL v3 section 7(b)): see NOTICE.md.
+    $settings->add(new admin_setting_heading('mod_toybox/about', '', get_string('credit', 'toybox')));
+
     $settings->add(new admin_setting_configselect(
         'mod_toybox/theme',
         get_string('theme', 'toybox'),

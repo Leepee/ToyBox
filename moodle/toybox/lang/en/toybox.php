@@ -18,7 +18,7 @@
  * English strings for ToyBox.
  *
  * @package    mod_toybox
- * @copyright  2026 ToyBox contributors
+ * @copyright  2026 Lee Davison and Southampton Solent University
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -33,6 +33,7 @@ $string['completiondetail:required'] = 'Finish all required toys';
 $string['completionrequired'] = 'Learners must finish all required toys';
 $string['completionrequired_desc'] = 'Learners must finish all required toys';
 $string['completionrequired_help'] = 'A toy counts as finished when it reports completion (for example, the learner solves its challenge or presses Done). Each toy can be marked as required or optional in the toy editor.';
+$string['credit'] = 'ToyBox, created by Lee Davison and Southampton Solent University. Free software under the <a href="https://github.com/Leepee/ToyBox/blob/main/NOTICE.md">GNU GPL v3 with an attribution term</a>; the toy guide and example toys are also CC BY 4.0.';
 $string['display'] = 'Display';
 $string['display_help'] = 'Open as a page: learners click the activity to open it.
 

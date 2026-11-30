@@ -35,6 +35,8 @@ body.tb-office-editorpage { overflow: auto; }
 #toybox-editor { padding: 0 16px 16px; }
 .tb-office-bar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 10px; padding: 10px 0; background: var(--o-bg); border-bottom: 1px solid var(--o-line); margin-bottom: 10px; }
 .tb-office-spacer { flex: 1; }
+.tb-office-credit { font-size: 12px; color: var(--o-muted); }
+.tb-office-credit a { color: inherit; }
 .tb-office-look { width: auto !important; display: inline-block; }
 #toybox-editor .btn { display: inline-block; font: inherit; font-size: 13px; line-height: 1.9; padding: 0 12px; cursor: pointer; border-radius: 4px; border: 1px solid var(--o-line); color: var(--o-text); background: var(--o-soft); }
 #toybox-editor .btn:hover, .tb-office-modal .btn:hover { border-color: var(--o-accent); }

@@ -243,3 +243,7 @@ Before replying, check that:
 - [ ] feedback explains *why*, and controls are labelled and keyboard-usable.
 
 If the educator reports a problem (or pastes messages from the ToyBox checker), fix it and reply again with the **whole** file.
+
+---
+
+*ToyBox toy-maker guide by Lee Davison and Southampton Solent University. Licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/*

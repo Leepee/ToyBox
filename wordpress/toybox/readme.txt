@@ -4,7 +4,7 @@ Tags: interactive, video, education, html5, ai
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.1.4
+Stable tag: 0.1.5
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -30,7 +30,14 @@ Toys are code, so they never run in your page: each runs in a sandboxed iframe w
 2. Go to **ToyBox → Add new toy**. Pick a type, start from an example or paste an AI-made toy, press **Preview**, then **Publish**.
 3. Add the **ToyBox** block (or the shortcode shown on the toy) to a post or page.
 
+== Licence and credit ==
+
+ToyBox was created by Lee Davison and Southampton Solent University. It's free software under the GNU GPL v3 or later, with an attribution term: copies and modified versions must keep the credit "ToyBox, created by Lee Davison and Southampton Solent University" (see NOTICE.md and LICENSE in the plugin folder). The toy guide and example toys are also available under CC BY 4.0. Toys you make are yours.
+
 == Changelog ==
+
+= 0.1.5 =
+* Licence and credit: GPL v3 or later with an attribution term (ToyBox, created by Lee Davison and Southampton Solent University); the toy guide and example toys are also CC BY 4.0. Clearer wording on what the toy sandbox does and doesn't block.
 
 = 0.1.4 =
 * Export toy / Import toy: move the same toy between WordPress, Moodle and the ToyBox PowerPoint add-in.

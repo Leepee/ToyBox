@@ -27,7 +27,7 @@ use mod_toybox\local\toys;
  * Saves all of an activity's toys from the toy editor.
  *
  * @package    mod_toybox
- * @copyright  2026 ToyBox contributors
+ * @copyright  2026 Lee Davison and Southampton Solent University
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class save_toys extends external_api {

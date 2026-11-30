@@ -71,7 +71,9 @@ function toybox_settings_menu() {
 			settings_fields( 'toybox' );
 			do_settings_sections( 'toybox' );
 			submit_button();
-			echo '</form></div>';
+			echo '</form>';
+			// The credit required by the licence (GPL v3 section 7(b)): see NOTICE.md.
+			echo '<p class="description">' . toybox_credit_html() . '</p></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in toybox_credit_html().
 		}
 	);
 }
@@ -162,5 +164,18 @@ function toybox_site_tokens() {
 		'link'         => $color( $styles['elements']['link']['color']['text'] ?? '' ),
 		'accents'      => $accents,
 		'buttonRadius' => is_string( $styles['elements']['button']['border']['radius'] ?? null ) ? $styles['elements']['button']['border']['radius'] : '',
+	);
+}
+
+/**
+ * The credit and licence line (required by ToyBox's licence; see NOTICE.md).
+ *
+ * @return string HTML
+ */
+function toybox_credit_html() {
+	return sprintf(
+		/* translators: %s: link to the licence */
+		esc_html__( 'ToyBox, created by Lee Davison and Southampton Solent University. Free software under the %s.', 'toybox' ),
+		'<a href="https://github.com/Leepee/ToyBox/blob/main/NOTICE.md">' . esc_html__( 'GNU GPL v3 with an attribution term', 'toybox' ) . '</a>'
 	);
 }

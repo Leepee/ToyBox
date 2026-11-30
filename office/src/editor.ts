@@ -51,7 +51,14 @@ async function start() {
         send({ type: 'cancel' });
       },
     });
-    const bar = el('div.tb-office-bar', {}, el('label', {}, UI.look + ' ', look), el('span.tb-office-spacer'), cancel);
+    // The credit required by the licence (GPL v3 section 7(b)): see NOTICE.md.
+    const credit = el(
+      'span.tb-office-credit',
+      {},
+      UI.credit + ' · ',
+      el('a', { href: 'https://github.com/Leepee/ToyBox/blob/main/NOTICE.md', target: '_blank', rel: 'noopener', text: UI.licence }),
+    );
+    const bar = el('div.tb-office-bar', {}, el('label', {}, UI.look + ' ', look), credit, el('span.tb-office-spacer'), cancel);
     const holder = el<'div'>('div.tb-office-editor');
     root.replaceChildren(bar, holder);
 

@@ -29,7 +29,7 @@ use core_privacy\local\request\writer;
  * Privacy (GDPR) provider: ToyBox stores each learner's toy results.
  *
  * @package    mod_toybox
- * @copyright  2026 ToyBox contributors
+ * @copyright  2026 Lee Davison and Southampton Solent University
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class provider implements

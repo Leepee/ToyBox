@@ -117,3 +117,7 @@ Toys are code written by teachers or AI, so they never run in the Moodle page it
 ## Development
 
 The plugin's JavaScript is built from the shared TypeScript in the ToyBox repository (`core/` and `moodle/src/`). Run `npm run build:moodle` there; don't edit `amd/` or `styles.css` by hand. Grunt isn't used.
+
+## Licence and credit
+
+ToyBox was created by **Lee Davison and Southampton Solent University**. It's free software under the **GNU GPL v3 or later**, with an attribution term: copies and modified versions must keep the credit "ToyBox, created by Lee Davison and Southampton Solent University" (see [`NOTICE.md`](NOTICE.md) and [`LICENSE`](LICENSE)). The AI toy guide and the example toys are also available under **CC BY 4.0**. Toys you make with ToyBox are yours.
