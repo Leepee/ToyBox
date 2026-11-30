@@ -22,7 +22,7 @@ A *toy* is a small interactive widget: drag, slide, build or predict your way to
 
 = Safety =
 
-Toys are code, so they never run in your page: each runs in a sandboxed iframe with no access to your site, its cookies or the network. Only administrators can create or edit toys.
+Toys are code, so they never run in your page: each runs in a sandboxed iframe with no access to your site or its cookies, and a content policy blocks ordinary network access (a toy navigating its frame, or WebRTC in some browsers, can still reach out; see SECURITY.md in the ToyBox repository). Only administrators can create or edit toys.
 
 == Installation ==
 

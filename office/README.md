@@ -43,7 +43,7 @@ PowerPoint for Windows (Microsoft 365), PowerPoint for Mac and PowerPoint for th
 
 ## Safety
 
-Toys run exactly as in Moodle: each toy is in a sandboxed frame with no network access (a content policy at the very start of the toy blocks it), can't read the presentation or anything else, and is stopped if it tries to open another page. The add-in asks PowerPoint only for permission to store the toy in the presentation (`ReadWriteDocument`).
+Toys run as in Moodle: each toy is in a sandboxed frame that can't read the presentation or anything else, and a content policy at the very start of the toy blocks ordinary network access. As in Moodle, that isn't airtight: a toy that navigates its frame is stopped, but only after that first request has gone, and some browsers allow WebRTC in the frame (see [SECURITY.md](../SECURITY.md)). The add-in asks PowerPoint only for permission to store the toy in the presentation (`ReadWriteDocument`).
 
 ## Hosting it yourself
 
