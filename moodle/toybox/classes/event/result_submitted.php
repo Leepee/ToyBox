@@ -20,7 +20,7 @@ namespace mod_toybox\event;
  * A learner finished a toy and its result was saved.
  *
  * @package    mod_toybox
- * @copyright  2026 ToyBox contributors
+ * @copyright  2026 Lee Davison and Southampton Solent University
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class result_submitted extends \core\event\base {

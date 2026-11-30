@@ -1,4 +1,4 @@
-// Copies the shared runtime files (SDK, example toys, toy guide) from core/
+// Copies the shared runtime files (SDK, example toys, toy guide, licence and credit) from core/
 // into the demo site and the Moodle plugin, so there's one source of truth.
 import { cpSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -25,11 +25,15 @@ if (targets.includes('moodle')) {
   copy('core/public/toys', 'moodle/toybox/toys');
   copy('core/public/fonts', 'moodle/toybox/sdk/fonts');
   copy('core/guide/toybox-toy-guide.md', 'moodle/toybox/guide/toybox-toy-guide.md');
+  copy('LICENSE', 'moodle/toybox/LICENSE');
+  copy('NOTICE.md', 'moodle/toybox/NOTICE.md');
 }
 if (targets.includes('wordpress')) {
   copy('core/public/toybox-sdk.js', 'wordpress/toybox/assets/sdk/toybox-sdk.js');
   copy('core/public/fonts', 'wordpress/toybox/assets/sdk/fonts');
   copy('core/public/toys', 'wordpress/toybox/assets/toys');
   copy('core/guide/toybox-toy-guide.md', 'wordpress/toybox/assets/guide/toybox-toy-guide.md');
+  copy('LICENSE', 'wordpress/toybox/LICENSE');
+  copy('NOTICE.md', 'wordpress/toybox/NOTICE.md');
 }
 console.log('synced core →', targets.join(', '));

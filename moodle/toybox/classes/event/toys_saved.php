@@ -20,7 +20,7 @@ namespace mod_toybox\event;
  * The toys of a ToyBox activity were saved. "hash" fingerprints all of their code, so a log shows exactly when code changed.
  *
  * @package    mod_toybox
- * @copyright  2026 ToyBox contributors
+ * @copyright  2026 Lee Davison and Southampton Solent University
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class toys_saved extends \core\event\base {

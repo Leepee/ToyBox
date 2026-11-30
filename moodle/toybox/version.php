@@ -18,15 +18,15 @@
  * Version details for ToyBox.
  *
  * @package    mod_toybox
- * @copyright  2026 ToyBox contributors
+ * @copyright  2026 Lee Davison and Southampton Solent University
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'mod_toybox';
-$plugin->version   = 2026113001;
+$plugin->version   = 2026113002;
 $plugin->requires  = 2024042200; // Moodle 4.4.
 $plugin->supported = [404, 503];
 $plugin->maturity  = MATURITY_ALPHA;
-$plugin->release   = '0.5.1';
+$plugin->release   = '0.5.2';

@@ -1,4 +1,5 @@
-// This file is part of the ToyBox activity for Moodle (mod_toybox). GPL v3 or later.
+// This file is part of the ToyBox activity for Moodle (mod_toybox), created by Lee Davison and Southampton Solent University.
+// GPL v3 or later, with an attribution term: see NOTICE.md.
 // GENERATED from moodle/src/view.ts and core/src by scripts/build-moodle.mjs. Do not edit by hand.
 var __defProp = Object.defineProperty;
 var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;

@@ -73,4 +73,6 @@ export const UI = {
   needsupdate: "This PowerPoint can't open ToyBox's editor. Update Office, or use PowerPoint for the web.",
   saved: 'Saved to the slide',
   finished: 'Finished',
+  credit: 'ToyBox, created by Lee Davison and Southampton Solent University',
+  licence: 'Licence',
 };

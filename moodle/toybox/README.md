@@ -67,8 +67,12 @@ The same look is described to AI assistants by **Copy AI prompt** and **Download
 Toys are code written by teachers or AI, so they never run in the Moodle page itself:
 
 - Each toy is served on its own by `toy.php` and runs in an `<iframe sandbox="allow-scripts">` without `allow-same-origin`. It can't read or change the Moodle page, cookies or session, or open windows or pop-ups. Pages with toys on them don't contain the toys' code.
-- `toy.php` sends a Content-Security-Policy **header**: no network at all (`fetch`, external scripts and images, forms, WebSockets). Because it's a header, nothing in the toy can switch it off. Learner input can't be sent anywhere.
-- One thing browsers can't block is a frame navigating itself. If a toy tries, ToyBox stops it at once, shows a notice in its place and logs a *Toy stopped for opening another web page* event. The checker in the editor also flags code that navigates, links out, asks for passwords or uses WebRTC.
+- `toy.php` sends a Content-Security-Policy **header** that blocks ordinary network access: `fetch`, `XMLHttpRequest`, WebSockets, external scripts, images, fonts and form posts. Because it's a header, nothing in the toy can switch it off.
+- **This doesn't make it impossible for a toy to send data out.** Two routes remain that browsers don't let a page block:
+  - **Navigation.** A toy can make its frame load another address, carrying data in that address. ToyBox notices straight away, stops the toy, shows a notice in its place and logs a *Toy stopped for opening another web page* event, but that first request has already been sent.
+  - **WebRTC** (used for video calls) works inside sandboxed frames in some browsers and isn't covered by the content policy. ToyBox can't see this traffic.
+
+  So treat toy code like any other teaching content you publish: the editor's checker flags navigation, outside links, password fields and WebRTC; every change is kept with who made it; and *Only allow the toys that come with ToyBox* removes the risk entirely. Don't build toys that ask learners for personal or sensitive information.
 - The only thing a toy can do outside itself is send a few validated messages: pause, play, seek, finished (with a small JSON result, max 8 KB) and resize. Repeat results within 5 seconds are ignored.
 - Creating and editing toys needs `mod/toybox:edittoys`, which is flagged as an XSS risk like other code-authoring capabilities.
 - Every change of a toy's code is kept (the last 20 versions per toy), with who made it and when. Teachers can bring back an earlier version from **Earlier versions** in the editor. Saving toys is logged with a fingerprint of all of their code.
@@ -113,3 +117,7 @@ Toys are code written by teachers or AI, so they never run in the Moodle page it
 ## Development
 
 The plugin's JavaScript is built from the shared TypeScript in the ToyBox repository (`core/` and `moodle/src/`). Run `npm run build:moodle` there; don't edit `amd/` or `styles.css` by hand. Grunt isn't used.
+
+## Licence and credit
+
+ToyBox was created by **Lee Davison and Southampton Solent University**. It's free software under the **GNU GPL v3 or later**, with an attribution term: copies and modified versions must keep the credit "ToyBox, created by Lee Davison and Southampton Solent University" (see [`NOTICE.md`](NOTICE.md) and [`LICENSE`](LICENSE)). The AI toy guide and the example toys are also available under **CC BY 4.0**. Toys you make with ToyBox are yours.

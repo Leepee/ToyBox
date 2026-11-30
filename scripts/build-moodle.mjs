@@ -14,7 +14,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const plugin = resolve(root, 'moodle/toybox');
 const entries = ['view', 'editor'];
 const banner = (name) =>
-  `// This file is part of the ToyBox activity for Moodle (mod_toybox). GPL v3 or later.\n` +
+  `// This file is part of the ToyBox activity for Moodle (mod_toybox), created by Lee Davison and Southampton Solent University.\n` +
+  `// GPL v3 or later, with an attribution term: see NOTICE.md.\n` +
   `// GENERATED from moodle/src/${name}.ts and core/src by scripts/build-moodle.mjs. Do not edit by hand.\n`;
 const common = {
   bundle: true,

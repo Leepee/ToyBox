@@ -26,7 +26,7 @@ use core_external\external_value;
  * Logs a view of a ToyBox shown on the course page (where there is no page to visit).
  *
  * @package    mod_toybox
- * @copyright  2026 ToyBox contributors
+ * @copyright  2026 Lee Davison and Southampton Solent University
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class view_toybox extends external_api {

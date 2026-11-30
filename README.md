@@ -43,7 +43,7 @@ npm run build:wordpress  # rebuild the WordPress plugin's JS/CSS after changing 
 `core/src/theme.ts` holds the design tokens: font, colours, data palette, corners, and a plain-language style brief. They style three things at once:
 
 1. **The ToyBox pages:** player, toy-only page, playground, and the Moodle editor/view.
-2. **Every toy:** the host sends the theme into the sandbox. The SDK sets it as CSS variables (`--tb-surface`, `--tb-primary`, `--tb-accent`, `--tb-c1`…`--tb-c6`, `--tb-font`…) and `ToyBox.theme` / `ToyBox.color()` for canvases. Fonts are sent as `data:` URLs, because toys have no network access.
+2. **Every toy:** the host sends the theme into the sandbox. The SDK sets it as CSS variables (`--tb-surface`, `--tb-primary`, `--tb-accent`, `--tb-c1`…`--tb-c6`, `--tb-font`…) and `ToyBox.theme` / `ToyBox.color()` for canvases. Fonts are sent as `data:` URLs, because toys can't load anything from the network.
 3. **The AI kit:** **Copy AI prompt** and **Download toy guide** include the theme's style brief and variable values, so AI-made toys match.
 
 Built in:
@@ -121,7 +121,7 @@ Example toys:
 - `fact-card.html`: a non-blocking pop-up in the corner, with a countdown bar
 
 ### Safety
-Toys are written by educators, not by us, so each toy runs in an `<iframe sandbox="allow-scripts">` without `allow-same-origin`. A toy can draw anything inside its own box, but it can't read or change the player page, its cookies or its storage. It can only send the small set of messages listed above, and the player checks every one of them (`core/src/toyHost.ts`). A content policy blocks all network access; in Moodle and WordPress it's an HTTP header on each toy's own address. A toy that navigates its frame is stopped. See [SECURITY.md](SECURITY.md).
+Toys are written by educators, not by us, so each toy runs in an `<iframe sandbox="allow-scripts">` without `allow-same-origin`. A toy can draw anything inside its own box, but it can't read or change the player page, its cookies or its storage. It can only send the small set of messages listed above, and the player checks every one of them (`core/src/toyHost.ts`). A content policy blocks ordinary network access (in Moodle and WordPress it's an HTTP header on each toy's own address). That isn't airtight: a toy can still navigate its frame (ToyBox then stops it, but the first request has gone) and, in some browsers, use WebRTC. See [SECURITY.md](SECURITY.md).
 
 ## Demo lessons
 - **Sine Waves** (`lessons/sine-waves.json`): a 95-second lesson covering amplitude, frequency, phase and the FFT, with Wave Lab, a quiz, Phase Lab, Fourier Lab and three fact cards. The video is drawn in code by `scripts/render_sine_video.py` (numpy + Pillow + ffmpeg), so the waves on screen are exact and the soundtrack is generated from the same maths. Re-run it after you change the script.
@@ -137,7 +137,7 @@ The live demo is deployed to GitHub Pages by `.github/workflows/pages.yml` on ev
 | `core/src/media.ts` | Video sources: file, YouTube (IFrame API, youtube-nocookie.com), Vimeo (Player.js) and Panopto (Embed API) behind one interface |
 | `core/src/editor.ts` | The toy editor, shared by the Moodle and WordPress plugins (each supplies how to save) |
 | `core/src/standalone.ts` | A single toy on its own (toy-only mode) |
-| `core/src/toyHost.ts` | Creates the sandboxed iframes, adds the no-network CSP, and handles the message protocol |
+| `core/src/toyHost.ts` | Creates the sandboxed iframes, adds the content policy, and handles the message protocol |
 | `core/src/lint.ts`, `core/src/aiPrompt.ts` | The toy checker and the AI prompt builder |
 | `core/public/toybox-sdk.js` | The `ToyBox` API that toys use |
 | `demo/src/*.ts` | The demo pages |
@@ -148,3 +148,7 @@ The live demo is deployed to GitHub Pages by `.github/workflows/pages.yml` on ev
 - HLS/adaptive streaming via `hls.js`
 - Toy library and gallery; shared toy styles/theme
 - Accessibility pass: captions, keyboard focus moving into a toy when it pauses the video
+
+## Licence and credit
+
+ToyBox was created by **Lee Davison and Southampton Solent University**. It's free software under the **GNU GPL v3 or later**, with an attribution term: copies and modified versions must keep the credit "ToyBox, created by Lee Davison and Southampton Solent University" (see [`NOTICE.md`](NOTICE.md) and [`LICENSE`](LICENSE)). The AI toy guide and the example toys are also available under **CC BY 4.0**. Toys you make with ToyBox are yours.

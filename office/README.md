@@ -43,7 +43,7 @@ PowerPoint for Windows (Microsoft 365), PowerPoint for Mac and PowerPoint for th
 
 ## Safety
 
-Toys run exactly as in Moodle: each toy is in a sandboxed frame with no network access (a content policy at the very start of the toy blocks it), can't read the presentation or anything else, and is stopped if it tries to open another page. The add-in asks PowerPoint only for permission to store the toy in the presentation (`ReadWriteDocument`).
+Toys run as in Moodle: each toy is in a sandboxed frame that can't read the presentation or anything else, and a content policy at the very start of the toy blocks ordinary network access. As in Moodle, that isn't airtight: a toy that navigates its frame is stopped, but only after that first request has gone, and some browsers allow WebRTC in the frame (see [SECURITY.md](../SECURITY.md)). The add-in asks PowerPoint only for permission to store the toy in the presentation (`ReadWriteDocument`).
 
 ## Hosting it yourself
 
@@ -56,3 +56,7 @@ TOYBOX_OFFICE_URL=https://your.server/toybox/office/ node scripts/office-manifes
 ## Development
 
 The pages are `demo/office/content.html` (the box on the slide) and `demo/office/editor.html` (the editor window), built by Vite with the demo. Sources are in `office/src/`. Open `content.html` in an ordinary browser to try it without PowerPoint: the toy is then kept in the browser instead of a presentation. `npm run build` regenerates `manifest.xml`.
+
+## Licence and credit
+
+ToyBox was created by **Lee Davison and Southampton Solent University**. It's free software under the **GNU GPL v3 or later**, with an attribution term: copies and modified versions must keep the credit "ToyBox, created by Lee Davison and Southampton Solent University" (see [`NOTICE.md`](../NOTICE.md) and [`LICENSE`](../LICENSE)). The AI toy guide and the example toys are also available under **CC BY 4.0**. Toys you make with ToyBox are yours.
