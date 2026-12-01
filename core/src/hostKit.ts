@@ -15,7 +15,8 @@ export function readConfig<T>(root: Element, selector = 'script.mod-toybox-confi
 
 /** Normalise toys from PHP (numeric ids) into the shape the core player uses. */
 export function fromServer(toys: any[]): EditorToy[] {
-  return toys.map((t) => ({ ...t, id: String(t.id), params: t.params ?? {} }));
+  // PHP can send empty settings as [] instead of {}.
+  return toys.map((t) => ({ ...t, id: String(t.id), params: t.params && !Array.isArray(t.params) ? t.params : {} }));
 }
 
 export type { Aspect };

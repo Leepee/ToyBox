@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       ToyBox
  * Description:       Interactive toys (small sandboxed HTML widgets) on their own or on top of a video. Make them with AI using the built-in toy guide, then drop them into any post or page.
- * Version:           0.1.5
+ * Version:           0.1.6
  * Requires at least: 6.4
  * Requires PHP:      8.1
  * Author:            Lee Davison and Southampton Solent University
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TOYBOX_VERSION', '0.1.5' );
+define( 'TOYBOX_VERSION', '0.1.6' );
 define( 'TOYBOX_FILE', __FILE__ );
 define( 'TOYBOX_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TOYBOX_URL', plugin_dir_url( __FILE__ ) );

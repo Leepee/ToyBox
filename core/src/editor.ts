@@ -265,15 +265,18 @@ export async function mountEditor(root: Element, cfg: EditorConfig, host: Editor
     const params = el<'textarea'>('textarea.form-control.mod-toybox-code', { id: 'mod-toybox-params', spellcheck: 'false', rows: 5 });
     params.value = JSON.stringify(t.params ?? {}, null, 2);
     params.oninput = () => {
-      markDirty();
+      // Read the new settings first, then report the change: hosts that save from a
+      // form (WordPress) copy the toys when told, so they must already be up to date.
       try {
-        t.params = JSON.parse(params.value || '{}');
+        const value = JSON.parse(params.value || '{}');
+        t.params = value && typeof value === 'object' && !Array.isArray(value) ? value : {};
         paramsErr.textContent = '';
         params.classList.remove('is-invalid');
       } catch (e) {
         paramsErr.textContent = `${S.badjson}: ${(e as Error).message}`;
         params.classList.add('is-invalid');
       }
+      markDirty();
     };
 
     const examples = el<'select'>('select.custom-select.form-select', { 'aria-label': S.startfrom });
