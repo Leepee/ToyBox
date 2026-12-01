@@ -5,6 +5,8 @@ A web video player where **educators drop interactive "toys" on top of the video
 - **Player** (`index.html`): plays a *lesson* (a video plus a list of timed toys), pauses for the toys that need an answer, and tracks which toys the learner has completed.
 - **Toy playground** (`playground.html`): write a toy's HTML on the left and see it running over the video on the right. When it works, copy the cue JSON into a lesson.
 
+**Presentation:** [ToyBox features and benefits (PDF)](docs/ToyBox-presentation.pdf), a short slide deck for colleagues and decision-makers.
+
 ## What's in this repo
 
 ```
