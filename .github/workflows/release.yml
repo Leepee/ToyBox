@@ -1,0 +1,33 @@
+# Publishes a GitHub release when a version tag is pushed:
+#   git tag v0.5.3 && git push origin v0.5.3
+# The release notes come from docs/releases/<tag>.md; the Moodle and WordPress
+# zips and the PowerPoint manifest are built from the tagged code and attached.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the release notes exist
+        run: test -f "docs/releases/${GITHUB_REF_NAME}.md" || { echo "Add docs/releases/${GITHUB_REF_NAME}.md first"; exit 1; }
+      - name: Build the zips (each holds a single plugin folder, no folder entries)
+        run: |
+          (cd moodle && zip -r -D -X ../mod_toybox.zip toybox -x 'toybox/tests/*')
+          (cd wordpress && zip -r -D -X ../toybox-wordpress.zip toybox)
+          cp office/manifest.xml manifest.xml
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: ToyBox ${{ github.ref_name }}
+          body_path: docs/releases/${{ github.ref_name }}.md
+          files: |
+            mod_toybox.zip
+            toybox-wordpress.zip
+            manifest.xml
