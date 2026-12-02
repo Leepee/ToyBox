@@ -1580,10 +1580,7 @@ function readConfig(root, selector = "script.mod-toybox-config") {
   return JSON.parse((_a = el2 == null ? void 0 : el2.textContent) != null ? _a : "{}");
 }
 function fromServer(toys) {
-  return toys.map((t) => {
-    var _a;
-    return { ...t, id: String(t.id), params: (_a = t.params) != null ? _a : {} };
-  });
+  return toys.map((t) => ({ ...t, id: String(t.id), params: t.params && !Array.isArray(t.params) ? t.params : {} }));
 }
 async function loadTheme(id, sdkUrl, site) {
   if ((id === "auto" || !THEMES[id]) && site) return resolveThemeFonts(themeFromTokens(site), location.href);
@@ -1857,15 +1854,16 @@ async function mountEditor(root, cfg, host) {
     const params = el("textarea.form-control.mod-toybox-code", { id: "mod-toybox-params", spellcheck: "false", rows: 5 });
     params.value = JSON.stringify((_b = t.params) != null ? _b : {}, null, 2);
     params.oninput = () => {
-      markDirty();
       try {
-        t.params = JSON.parse(params.value || "{}");
+        const value = JSON.parse(params.value || "{}");
+        t.params = value && typeof value === "object" && !Array.isArray(value) ? value : {};
         paramsErr.textContent = "";
         params.classList.remove("is-invalid");
       } catch (e) {
         paramsErr.textContent = `${S.badjson}: ${e.message}`;
         params.classList.add("is-invalid");
       }
+      markDirty();
     };
     const examples = el("select.custom-select.form-select", { "aria-label": S.startfrom });
     examples.append(el("option", { value: "", text: S.startfrom + "\u2026" }));

@@ -99,7 +99,8 @@ function toybox_clean_toy( $toy, $index ) {
 		'label'            => sanitize_text_field( isset( $toy['label'] ) ? (string) $toy['label'] : '' ),
 		// Toy code is only ever run inside a sandboxed iframe with no network access.
 		'html'             => $html,
-		'params'           => ( isset( $toy['params'] ) && is_array( $toy['params'] ) ) ? $toy['params'] : new stdClass(),
+		// Settings are a JSON object; an empty or list-like array would be saved as [] instead.
+		'params'           => ( isset( $toy['params'] ) && is_array( $toy['params'] ) && $toy['params'] && ! array_is_list( $toy['params'] ) ) ? $toy['params'] : new stdClass(),
 		'start'            => $start,
 		'end'              => max( $start + 0.5, $end ),
 		'rect'             => array(

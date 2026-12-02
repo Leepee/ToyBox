@@ -1379,10 +1379,7 @@ function readConfig(root, selector = "script.mod-toybox-config") {
   return JSON.parse((_a = el2 == null ? void 0 : el2.textContent) != null ? _a : "{}");
 }
 function fromServer(toys) {
-  return toys.map((t) => {
-    var _a;
-    return { ...t, id: String(t.id), params: (_a = t.params) != null ? _a : {} };
-  });
+  return toys.map((t) => ({ ...t, id: String(t.id), params: t.params && !Array.isArray(t.params) ? t.params : {} }));
 }
 async function loadTheme(id, sdkUrl, site) {
   if ((id === "auto" || !THEMES[id]) && site) return resolveThemeFonts(themeFromTokens(site), location.href);
