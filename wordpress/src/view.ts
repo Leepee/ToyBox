@@ -30,6 +30,7 @@ async function start(root: HTMLElement, cfg: ViewConfig) {
       theme,
       aspect: cfg.aspect,
       onComplete: () => (status.textContent = '✓ ' + cfg.strings.finished),
+      labels: { fullscreen: cfg.strings.fullscreen, exitfullscreen: cfg.strings.exitfullscreen },
     });
     host.show(toys[0], cfg.aspect);
     root.append(status);

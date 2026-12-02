@@ -211,6 +211,8 @@ class toys {
                 'untitled' => get_string('untitled', 'toybox'),
                 'toysinthisvideo' => get_string('toysinthisvideo', 'toybox'),
                 'loading' => get_string('loading', 'toybox'),
+                'fullscreen' => get_string('fullscreen', 'toybox'),
+                'exitfullscreen' => get_string('exitfullscreen', 'toybox'),
             ],
         ];
 

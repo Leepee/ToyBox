@@ -118,6 +118,7 @@ async function start(root: HTMLElement, cfg: ViewConfig) {
         save(toy.id, rec.result);
       },
       onBlocked: () => blocked(toy.id),
+      labels: { fullscreen: cfg.strings.fullscreen, exitfullscreen: cfg.strings.exitfullscreen },
     });
     host.show(toy, cfg.aspect);
     if (finished.has(toy.id)) status.textContent = '✓ ' + cfg.strings.finished;

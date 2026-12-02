@@ -13,7 +13,7 @@ body.tb-office { font: 14px/1.45 "Segoe UI", system-ui, -apple-system, Roboto, s
 /* ---- the slide */
 body.tb-office-slide { background: transparent; overflow: hidden; }
 #toybox-slide { position: relative; width: 100%; height: 100%; }
-.tb-office-stage, .tb-office-stage .tb-standalone { width: 100%; height: 100%; }
+.tb-office-stage, .tb-office-stage .tb-standalone-wrap, .tb-office-stage .tb-standalone { width: 100%; height: 100%; }
 .tb-office-stage .tb-standalone { aspect-ratio: auto !important; }
 .tb-office-edit {
   position: absolute; top: 6px; right: 6px; z-index: 5; font: inherit; font-size: 12px; padding: 4px 10px; border-radius: 4px;

@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'mod_toybox';
-$plugin->version   = 2026113003;
+$plugin->version   = 2026113004;
 $plugin->requires  = 2024042200; // Moodle 4.4.
 $plugin->supported = [404, 503];
 $plugin->maturity  = MATURITY_ALPHA;
-$plugin->release   = '0.5.3';
+$plugin->release   = '0.5.4';

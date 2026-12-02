@@ -75,7 +75,7 @@ async function start() {
     const theme = await loadTheme(saved.theme, sdkUrl);
     const stage = el<'div'>('div.tb-office-stage');
     root.append(stage, editBtn);
-    new StandaloneToy(stage, { sdkUrl, theme, aspect: '16:9' }).show({ id: 'slide', label: saved.toy.label, html: saved.toy.html, params: saved.toy.params }, '16:9');
+    new StandaloneToy(stage, { sdkUrl, theme, aspect: '16:9', fullscreen: false }).show({ id: 'slide', label: saved.toy.label, html: saved.toy.html, params: saved.toy.params }, '16:9');
     editBtn.hidden = !editing;
   }
 
