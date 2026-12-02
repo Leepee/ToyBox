@@ -1328,11 +1328,54 @@ var RATIOS = {
 var StandaloneToy = class {
   constructor(container, opts) {
     this.opts = opts;
+    /** The toy's box. */
     __publicField(this, "root");
+    /** The box plus its "Full screen" bar (this is what goes full screen). */
+    __publicField(this, "wrap");
     __publicField(this, "frame", null);
+    __publicField(this, "onFullscreen", () => this.syncFullscreen());
+    __publicField(this, "fsButton", null);
+    this.wrap = document.createElement("div");
+    this.wrap.className = "tb-standalone-wrap";
     this.root = document.createElement("div");
     this.root.className = "tb-standalone";
-    container.replaceChildren(this.root);
+    this.wrap.appendChild(this.root);
+    if (opts.fullscreen !== false && document.fullscreenEnabled) {
+      const btn = this.fsButton = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tb-standalone-fs";
+      btn.onclick = () => {
+        var _a, _b;
+        if (document.fullscreenElement === this.wrap) document.exitFullscreen().catch(() => {
+        });
+        else (_b = (_a = this.wrap).requestFullscreen) == null ? void 0 : _b.call(_a).catch(() => {
+        });
+      };
+      const bar = document.createElement("div");
+      bar.className = "tb-standalone-bar";
+      bar.appendChild(btn);
+      this.wrap.appendChild(bar);
+      document.addEventListener("fullscreenchange", this.onFullscreen);
+      this.syncFullscreen();
+    }
+    this.applyThemeBackground();
+    container.replaceChildren(this.wrap);
+  }
+  syncFullscreen() {
+    var _a, _b, _c, _d;
+    const btn = this.fsButton;
+    if (!btn) return;
+    const on = document.fullscreenElement === this.wrap;
+    const words = on ? (_b = (_a = this.opts.labels) == null ? void 0 : _a.exitfullscreen) != null ? _b : "Exit full screen" : (_d = (_c = this.opts.labels) == null ? void 0 : _c.fullscreen) != null ? _d : "Full screen";
+    btn.textContent = (on ? "\u2715 " : "\u26F6 ") + words;
+    btn.setAttribute("aria-pressed", String(on));
+  }
+  /** Full screen shows the toy on its own background colour. */
+  applyThemeBackground() {
+    const t = this.opts.theme;
+    if (!t) return;
+    this.wrap.style.setProperty("--tb-fs-bg", t.page || t.surface);
+    this.wrap.style.setProperty("--tb-fs-fg", t.text);
   }
   /** Show (or replace) the toy. */
   show(spec, aspect = ((_a) => (_a = this.opts.aspect) != null ? _a : "16:9")()) {
@@ -1364,11 +1407,15 @@ var StandaloneToy = class {
   /** Use a different theme from the next show(). */
   setTheme(theme) {
     this.opts.theme = theme;
+    this.applyThemeBackground();
   }
   destroy() {
     var _a;
+    document.removeEventListener("fullscreenchange", this.onFullscreen);
+    if (document.fullscreenElement === this.wrap) document.exitFullscreen().catch(() => {
+    });
     (_a = this.frame) == null ? void 0 : _a.destroy();
-    this.root.remove();
+    this.wrap.remove();
   }
 };
 
@@ -1478,7 +1525,8 @@ async function start(root, cfg) {
         status.textContent = "\u2713 " + cfg.strings.finished;
         save(toy.id, rec.result);
       },
-      onBlocked: () => blocked(toy.id)
+      onBlocked: () => blocked(toy.id),
+      labels: { fullscreen: cfg.strings.fullscreen, exitfullscreen: cfg.strings.exitfullscreen }
     });
     host.show(toy, cfg.aspect);
     if (finished.has(toy.id)) status.textContent = "\u2713 " + cfg.strings.finished;

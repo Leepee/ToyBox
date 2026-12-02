@@ -51,6 +51,8 @@ function toybox_render( $post_id ) {
 			'jumpto'          => __( 'Jump to this toy', 'toybox' ),
 			'finished'        => __( 'Finished', 'toybox' ),
 			'untitled'        => __( 'Untitled toy', 'toybox' ),
+			'fullscreen'      => __( 'Full screen', 'toybox' ),
+			'exitfullscreen'  => __( 'Exit full screen', 'toybox' ),
 		),
 	);
 	return '<div class="toybox-wp" data-region="toybox">'

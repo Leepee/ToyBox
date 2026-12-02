@@ -14,6 +14,10 @@ export interface StandaloneOptions {
   onLog?: (spec: ToySpec, data: unknown) => void;
   /** The toy tried to navigate away and was stopped (hosts can log this). */
   onBlocked?: (spec: ToySpec) => void;
+  /** Show a "Full screen" button under the toy (default true, where the browser allows it). */
+  fullscreen?: boolean;
+  /** Words for the button (defaults are English). */
+  labels?: { fullscreen?: string; exitfullscreen?: string };
 }
 
 const RATIOS: Record<Exclude<Aspect, 'auto'>, string> = {
@@ -29,16 +33,58 @@ const RATIOS: Record<Exclude<Aspect, 'auto'>, string> = {
  * can hide video-only buttons such as "Rewatch".
  */
 export class StandaloneToy {
+  /** The toy's box. */
   readonly root: HTMLElement;
+  /** The box plus its "Full screen" bar (this is what goes full screen). */
+  readonly wrap: HTMLElement;
   private frame: ToyFrame | null = null;
+  private onFullscreen = () => this.syncFullscreen();
+  private fsButton: HTMLButtonElement | null = null;
 
   constructor(
     container: HTMLElement,
     private opts: StandaloneOptions,
   ) {
+    this.wrap = document.createElement('div');
+    this.wrap.className = 'tb-standalone-wrap';
     this.root = document.createElement('div');
     this.root.className = 'tb-standalone';
-    container.replaceChildren(this.root);
+    this.wrap.appendChild(this.root);
+    // Phones (iPhone Safari) can't put a page element full screen, so no button there.
+    if (opts.fullscreen !== false && document.fullscreenEnabled) {
+      const btn = (this.fsButton = document.createElement('button'));
+      btn.type = 'button';
+      btn.className = 'tb-standalone-fs';
+      btn.onclick = () => {
+        if (document.fullscreenElement === this.wrap) document.exitFullscreen().catch(() => {});
+        else this.wrap.requestFullscreen?.().catch(() => {});
+      };
+      const bar = document.createElement('div');
+      bar.className = 'tb-standalone-bar';
+      bar.appendChild(btn);
+      this.wrap.appendChild(bar);
+      document.addEventListener('fullscreenchange', this.onFullscreen);
+      this.syncFullscreen();
+    }
+    this.applyThemeBackground();
+    container.replaceChildren(this.wrap);
+  }
+
+  private syncFullscreen() {
+    const btn = this.fsButton;
+    if (!btn) return;
+    const on = document.fullscreenElement === this.wrap;
+    const words = on ? this.opts.labels?.exitfullscreen ?? 'Exit full screen' : this.opts.labels?.fullscreen ?? 'Full screen';
+    btn.textContent = (on ? '✕ ' : '⛶ ') + words;
+    btn.setAttribute('aria-pressed', String(on));
+  }
+
+  /** Full screen shows the toy on its own background colour. */
+  private applyThemeBackground() {
+    const t = this.opts.theme;
+    if (!t) return;
+    this.wrap.style.setProperty('--tb-fs-bg', t.page || t.surface);
+    this.wrap.style.setProperty('--tb-fs-fg', t.text);
   }
 
   /** Show (or replace) the toy. */
@@ -70,10 +116,13 @@ export class StandaloneToy {
   /** Use a different theme from the next show(). */
   setTheme(theme: Theme) {
     this.opts.theme = theme;
+    this.applyThemeBackground();
   }
 
   destroy() {
+    document.removeEventListener('fullscreenchange', this.onFullscreen);
+    if (document.fullscreenElement === this.wrap) document.exitFullscreen().catch(() => {});
     this.frame?.destroy();
-    this.root.remove();
+    this.wrap.remove();
   }
 }

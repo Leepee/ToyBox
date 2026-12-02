@@ -38,6 +38,16 @@
   background: var(--tb-surface, #fff); color: var(--tb-danger, #b91c1c); border: 2px solid var(--tb-danger, #b91c1c); border-radius: var(--tb-radius, 8px); }
 .tb-standalone .tb-blocked { position: static; min-height: 160px; }
 
+/* Full screen: a small button under the toy; full screen fills the screen with the toy */
+.tb-standalone-bar { display: flex; justify-content: flex-end; margin-top: 4px; }
+.tb-standalone-fs { font: inherit; font-size: .8125rem; line-height: 1.6; padding: 1px 10px; border-radius: 6px; cursor: pointer;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent); background: transparent; color: inherit; opacity: .8; }
+.tb-standalone-fs:hover, .tb-standalone-fs:focus-visible { opacity: 1; }
+.tb-standalone-wrap:fullscreen { display: flex; flex-direction: column; box-sizing: border-box; padding: 12px; background: var(--tb-fs-bg, #111);
+  color: var(--tb-fs-fg, #fff); }
+.tb-standalone-wrap:fullscreen .tb-standalone { flex: 1; min-height: 0; aspect-ratio: auto !important; }
+.tb-standalone-wrap:fullscreen .tb-standalone .toy { position: absolute; inset: 0; height: 100% !important; }
+
 /* Moodle-specific ToyBox styles (the player styles come from core/src/player.css). */
 .mod-toybox-view .tb-player { max-width: 100%; }
 .mod-toybox-status { margin-top: .75rem; color: var(--bs-success, #15803d); font-weight: 600; min-height: 1.5em; }
