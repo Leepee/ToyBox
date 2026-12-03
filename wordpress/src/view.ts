@@ -14,7 +14,11 @@ interface ViewConfig {
   sdkUrl: string;
   toys: any[];
   strings: Record<string, string>;
+  /** Shown on the bare embed page: fit the frame, no list of toys. */
+  embed?: boolean;
 }
+
+const RATIO: Record<string, number> = { '16:9': 16 / 9, '4:3': 4 / 3, '1:1': 1, '3:4': 3 / 4 };
 
 const players = new Set<ToyBoxPlayer>();
 
@@ -23,6 +27,11 @@ async function start(root: HTMLElement, cfg: ViewConfig) {
   const toys = fromServer(cfg.toys);
   const stage = root.querySelector<HTMLElement>('.toybox-stage')!;
 
+  if (cfg.embed) {
+    // The embed page fits the toy to its frame; "Fit content" toys can be any height, so those scroll.
+    stage.style.setProperty('--tb-r', String(RATIO[cfg.aspect] ?? 16 / 9));
+    if (cfg.mode === 'toy' && cfg.aspect === 'auto') document.body.classList.add('toybox-scroll');
+  }
   if (cfg.mode === 'toy') {
     const status = el<'p'>('p.toybox-status', { 'aria-live': 'polite' });
     const host = new StandaloneToy(stage, {
@@ -62,7 +71,7 @@ async function start(root: HTMLElement, cfg: ViewConfig) {
   player.media?.addEventListener('play', () => {
     for (const other of players) if (other !== player) other.pause();
   });
-  if (toys.length > 1) {
+  if (toys.length > 1 && !cfg.embed) {
     root.append(el('p.toybox-progress-title', { text: cfg.strings.toysinthisvideo }), list);
     render();
   }
@@ -72,7 +81,7 @@ function setup(root: HTMLElement) {
   if (root.dataset.tbStarted) return;
   root.dataset.tbStarted = '1';
   const cfg = readConfig<ViewConfig>(root, 'script.toybox-config');
-  if (!('IntersectionObserver' in window)) return void start(root, cfg);
+  if (cfg.embed || !('IntersectionObserver' in window)) return void start(root, cfg);
   const io = new IntersectionObserver(
     (entries) => {
       if (!entries.some((e) => e.isIntersecting)) return;

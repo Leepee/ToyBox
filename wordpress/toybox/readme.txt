@@ -4,7 +4,7 @@ Tags: interactive, video, education, html5, ai
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.1.7
+Stable tag: 0.1.8
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -18,6 +18,7 @@ A *toy* is a small interactive widget: drag, slide, build or predict your way to
 * Use a video from your **Media Library** (best), or a **YouTube, Vimeo or Panopto** link.
 * Write toys in HTML, or have an AI write them: the editor's **Copy AI prompt** puts a detailed toy-making guide plus the toy's details on your clipboard, and **Download toy guide** gives you the guide as a Markdown file to attach to any AI chat. A **checker** explains anything in the code that won't work.
 * Show toys anywhere with the **ToyBox block** or the `[toybox id="123"]` shortcode. They load when scrolled into view.
+* Show a toy on **another site**, such as a Moodle page or label: copy the **embed code** from the Toy edit screen. It's sized for the toy's shape, so there's no scrolling. (Embedded toys don't report completion to Moodle.)
 * Match your site: **Settings → ToyBox → Look and feel** reads your theme's colours and fonts (theme.json), or uses the Solent University or dark ToyBox looks.
 
 = Safety =
@@ -35,6 +36,9 @@ Toys are code, so they never run in your page: each runs in a sandboxed iframe w
 ToyBox was created by Lee Davison and Southampton Solent University. It's free software under the GNU GPL v3 or later, with an attribution term: copies and modified versions must keep the credit "ToyBox, created by Lee Davison and Southampton Solent University" (see NOTICE.md and LICENSE in the plugin folder). The toy guide and example toys are also available under CC BY 4.0. Toys you make are yours.
 
 == Changelog ==
+
+= 0.1.8 =
+* Embed on another site: the Toy edit screen gives an iframe embed code, sized for the toy's shape at the width you choose, for a Moodle page or label (or any site). The embedded page fits the toy to the frame, so there's no scrolling. Embedded toys don't report completion to Moodle.
 
 = 0.1.7 =
 * A Full screen button under each toy shown on its own.

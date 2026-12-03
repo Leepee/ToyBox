@@ -126,6 +126,23 @@ function toybox_settings_box( $post ) {
 			<input type="text" readonly class="widefat code" onclick="this.select()" value="<?php echo esc_attr( '[toybox id="' . $post->ID . '"]' ); ?>">
 		</p>
 		<p class="description"><?php esc_html_e( 'Or add the "ToyBox" block in the block editor.', 'toybox' ); ?></p>
+		<hr>
+		<p>
+			<strong><?php esc_html_e( 'Embed on another site', 'toybox' ); ?></strong><br>
+			<span class="description"><?php esc_html_e( 'For example a Moodle page or label: paste the code in the editor\'s HTML (source code) view. It\'s sized for this toy\'s shape, so there\'s no scrolling. Update first if you\'ve changed the shape.', 'toybox' ); ?></span>
+		</p>
+		<p>
+			<label for="toybox-embed-width"><?php esc_html_e( 'Width (pixels)', 'toybox' ); ?></label>
+			<input type="number" id="toybox-embed-width" class="small-text" value="800" min="240" max="2000" step="10">
+		</p>
+		<textarea id="toybox-embed-code" class="widefat code" rows="5" readonly onclick="this.select()"
+			data-url="<?php echo esc_url( toybox_embed_url( $post->ID ) ); ?>"
+			data-title="<?php echo esc_attr( get_the_title( $post ) ); ?>"></textarea>
+		<p>
+			<button type="button" class="button" id="toybox-copy-embed" data-copied="<?php esc_attr_e( 'Copied!', 'toybox' ); ?>"><?php esc_html_e( 'Copy embed code', 'toybox' ); ?></button>
+			<a href="<?php echo esc_url( toybox_embed_url( $post->ID ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Preview', 'toybox' ); ?></a>
+		</p>
+		<p class="description"><?php esc_html_e( 'Embedded toys don\'t report to Moodle: completion and results only work with the ToyBox Moodle plugin.', 'toybox' ); ?></p>
 	<?php endif; ?>
 	<?php
 }

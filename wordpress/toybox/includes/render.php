@@ -10,10 +10,11 @@ defined( 'ABSPATH' ) || exit;
 /**
  * The HTML for one Toy (the player is built by assets/view.js when it scrolls into view).
  *
- * @param int $post_id The Toy's id.
+ * @param int  $post_id The Toy's id.
+ * @param bool $embed True for the bare embed page (see embed.php).
  * @return string
  */
-function toybox_render( $post_id ) {
+function toybox_render( $post_id, $embed = false ) {
 	$post = get_post( $post_id );
 	if ( ! $post || 'toybox_toy' !== $post->post_type ) {
 		return '';
@@ -40,6 +41,7 @@ function toybox_render( $post_id ) {
 	);
 	$config = array(
 		'mode'     => $data['mode'],
+		'embed'    => (bool) $embed,
 		'aspect'   => $data['aspect'],
 		'theme'    => toybox_theme_setting(),
 		'site'     => toybox_site_tokens(),
